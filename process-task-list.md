@@ -12,7 +12,8 @@ This document outlines the protocol for an autonomous agent to manage and execut
 
 1.  **Verify all sub-tasks are complete:** Before proceeding, ensure every sub-task under the current parent task is marked with `[x]`.
 2.  **Run tests:** Execute the entire test suite for the project (e.g., `pytest`, `npm test`, `bin/rails test`).
-3.  **Commit changes:** If all tests pass, commit the changes. The commit message should be descriptive and follow the conventional commit format.
+3.  **Mark parent task as complete:** After committing, mark the parent task as `[x]`.
+4.  **Commit changes:** If all tests pass, commit the changes. The commit message should be descriptive and follow the conventional commit format.
     - Summarize the accomplishments of the parent task.
     - List key changes.
     - Reference the parent task.
@@ -20,9 +21,7 @@ This document outlines the protocol for an autonomous agent to manage and execut
       ```
       git commit -m "feat: implement user authentication" -m "- Add login and registration endpoints" -m "- Include password hashing and JWT generation" -m "Completes: Task 1"
       ```
-4.  **Mark parent task as complete:** After committing, mark the parent task as `[x]`.
-5.  **Create a Pull Request:** Once the parent task is complete and committed, create a pull request.
-6.  **Await approval:** After creating the PR, halt execution and await approval from a human reviewer. Do not proceed with new tasks until the current PR is approved and merged.
+5.  **Await approval:** After commiting, halt execution and await approval from a human reviewer. Do not proceed with new tasks until the human says so.
 
 ## Task List Maintenance
 
